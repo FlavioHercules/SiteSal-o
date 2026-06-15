@@ -1,65 +1,162 @@
 import { motion } from 'framer-motion';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 
-const images = [
-  'https://images.pexels.com/photos/6621468/pexels-photo-6621468.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  'https://images.pexels.com/photos/6621337/pexels-photo-6621337.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  'https://images.pexels.com/photos/3997989/pexels-photo-3997989.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  'https://images.pexels.com/photos/6621143/pexels-photo-6621143.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  'https://images.pexels.com/photos/7581572/pexels-photo-7581572.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  'https://images.pexels.com/photos/5069611/pexels-photo-5069611.jpeg?auto=compress&cs=tinysrgb&w=1200',
+const portfolio = [
+  {
+    title: 'Rejuvenescimento Facial',
+    procedure: 'Botox + Bioestimuladores',
+    satisfaction: 98,
+    naturality: 96,
+    recovery: '24h'
+  },
+  {
+    title: 'Lifting sem cirurgia',
+    procedure: 'Ultraformer',
+    satisfaction: 95,
+    naturality: 94,
+    recovery: '48h'
+  },
+  {
+    title: 'Renovação da Pele',
+    procedure: 'Laser Facial',
+    satisfaction: 97,
+    naturality: 93,
+    recovery: '72h'
+  },
+  {
+    title: 'Firmeza e Colágeno',
+    procedure: 'Bioestimuladores',
+    satisfaction: 99,
+    naturality: 97,
+    recovery: '24h'
+  },
+  {
+    title: 'Harmonização Facial',
+    procedure: 'Preenchimento',
+    satisfaction: 96,
+    naturality: 95,
+    recovery: '48h'
+  },
+  {
+    title: 'Skin Care Premium',
+    procedure: 'Protocolos Personalizados',
+    satisfaction: 94,
+    naturality: 98,
+    recovery: '0h'
+  }
 ];
 
 export default function Portfolio() {
   return (
-    <section className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        
+    <section
+      id="portfolio"
+      className="py-32 bg-white relative overflow-hidden"
+    >
+      {/* Background blur */}
+      <div className="absolute top-20 left-20 w-80 h-80 bg-[#C9A96E]/10 blur-[140px] rounded-full" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#DFC198]/20 blur-[150px] rounded-full" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
           <p className="uppercase tracking-[4px] text-[#C9A96E] text-sm mb-4">
-            Portfólio
+            Casos de Sucesso
           </p>
 
-          <h2 className="text-5xl md:text-6xl mb-6">
-            Resultados que falam por si
+          <h2 className="text-5xl md:text-7xl mb-6">
+            Resultados que impressionam
           </h2>
 
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Conheça nossos procedimentos, ambiente premium e resultados reais.
+          <p className="text-gray-600 max-w-3xl mx-auto text-lg">
+            Performance clínica, naturalidade estética e protocolos de alta precisão.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {images.map((image, index) => (
+          {portfolio.map((item, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={item.title}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative overflow-hidden rounded-[32px] shadow-lg"
+              transition={{ delay: index * 0.08 }}
+              whileHover={{ y: -10 }}
+              className="group rounded-[32px] border border-[#C9A96E]/15 bg-white shadow-xl p-8 hover:shadow-2xl transition-all duration-500"
             >
-              <img
-                src={image}
-                alt="Portfolio"
-                className="w-full h-[420px] object-cover group-hover:scale-110 transition duration-700"
-              />
+              {/* Fake before/after */}
+              <div className="relative h-52 rounded-3xl bg-gradient-to-br from-[#1A1A1A] to-[#2C2C2C] overflow-hidden mb-8">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#C9A96E]/20 to-transparent" />
 
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition duration-500" />
+                <div className="absolute top-5 left-5 text-white text-xs tracking-[3px]">
+                  BEFORE
+                </div>
 
-              <div className="absolute bottom-0 left-0 p-6 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition duration-500">
-                <p className="text-white text-xl font-semibold">
-                  Procedimento Premium
-                </p>
+                <div className="absolute top-5 right-5 text-white text-xs tracking-[3px]">
+                  AFTER
+                </div>
+
+                <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-white/50" />
               </div>
+
+              <div className="flex items-center gap-3 mb-5">
+                <Sparkles className="text-[#C9A96E]" size={20} />
+                <span className="text-[#C9A96E] font-medium">
+                  {item.procedure}
+                </span>
+              </div>
+
+              <h3 className="text-2xl font-semibold mb-6">
+                {item.title}
+              </h3>
+
+              <div className="space-y-4 mb-8">
+                <Metric label="Satisfação" value={item.satisfaction} />
+                <Metric label="Naturalidade" value={item.naturality} />
+
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-500">Recuperação</span>
+                  <span className="font-semibold">{item.recovery}</span>
+                </div>
+              </div>
+
+              <button className="flex items-center gap-2 text-[#C9A96E] font-semibold group-hover:translate-x-2 transition">
+                Ver caso completo
+                <ArrowUpRight size={18} />
+              </button>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function Metric({
+  label,
+  value
+}: {
+  label: string;
+  value: number;
+}) {
+  return (
+    <div>
+      <div className="flex justify-between mb-2 text-sm">
+        <span className="text-gray-500">{label}</span>
+        <span className="font-semibold">{value}%</span>
+      </div>
+
+      <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
+        <motion.div
+          initial={{ width: 0 }}
+          whileInView={{ width: `${value}%` }}
+          viewport={{ once: true }}
+          className="h-full bg-[#C9A96E]"
+        />
+      </div>
+    </div>
   );
 }
